@@ -1,6 +1,7 @@
 # Data — Seoul housing transactions and district demographics
 
-All files are the ones **actually read by `korea_analysis.ipynb`**. Two further files supplied with the
+All files are the ones **actually read by `CISC7204-ClassD-Pair06-Korea-Analysis.ipynb`**, which resolves
+the data folder as `datasets/` relative to the repository root. Two further files supplied with the
 course package (`population_age_sex.parquet` and `capital_youth_migration_monthly.parquet`) and a
 reference PDF are **not** included, because the notebook does not read them — keeping the repository to
 exactly what the analysis consumes.

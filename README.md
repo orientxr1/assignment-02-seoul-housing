@@ -3,8 +3,8 @@
 A district-level panel analysis of Seoul's 25 districts, asking how demographic change lines up with
 apartment prices and recorded transaction volume.
 
-**Status:** completed · **Author:** CUI YI (Class D, Pair 06) · **Course:** CISC7204 Data Science, University of Macau
-**Assignment 02** (paired project proposal — analysis notebook)
+**Status:** completed · **Authors:** CUI YI and LI ZHI (Class D, Pair 06) · **Course:** CISC7204 Data Science, University of Macau
+**Assignment 02** (paired project proposal, Pair 06 — analysis notebook, published as submitted)
 
 ---
 
@@ -33,7 +33,7 @@ claim that demographic change *causes* prices to move.
 | Original sources | KOSIS resident-registration population; MOIS published indicators; public statistical boundary data; Korean real-estate transaction data (Kaggle) |
 | Nature of the demographic panel | An **educational reconstruction** of KOSIS/MOIS domains — proxy inputs and weights, not the unpublished official regional scores |
 | Personal data | **None.** District-level aggregates only — no addresses, names, or unit-level records |
-| Terms of use | Follows the terms of each providing agency (KOSIS, MOIS, Kaggle dataset licence); attribution is given in `data/README.md` |
+| Terms of use | Follows the terms of each providing agency (KOSIS, MOIS, Kaggle dataset licence); attribution is given in `datasets/README.md` |
 
 The four files the notebook actually reads are committed so the analysis is reproducible offline.
 Prices are in units of **KRW 10,000**; price per square metre makes differently sized homes comparable.
@@ -108,14 +108,15 @@ than an official MOIS score. Results characterise this supplied Seoul dataset an
 
 ```
 assignment-02-seoul-housing/
-├── korea_analysis.ipynb              # executed analysis, 10 narrative sections
+├── CISC7204-ClassD-Pair06-Korea-Analysis.ipynb   # the submitted notebook, unchanged
 ├── requirements.txt
-├── data/
+├── datasets/
 │   ├── train.parquet                     # Seoul apartment transactions
 │   ├── mois_components_yearly.parquet    # demographic panel
 │   ├── depopulation_areas_89.parquet     # 2021 designation list
 │   ├── sigungu_2025_keis229_simplified.geojson
-│   └── README.md                         # file-by-file description and caveats
+│   ├── README.md                         # file-by-file description and caveats
+│   └── supplied_README.ko.md             # the original Korean data note
 └── images/
     ├── fig_price_panels.png
     └── fig_transactions_panels.png
@@ -147,12 +148,13 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-jupyter notebook korea_analysis.ipynb
+jupyter notebook CISC7204-ClassD-Pair06-Korea-Analysis.ipynb
 ```
 
-Run all cells top to bottom. The notebook resolves `data/` relative to the repository root, asserts every
+Run all cells top to bottom. The notebook resolves `datasets/` relative to the repository root, asserts every
 merge and every required column, writes a `reproducibility_manifest.json` with SHA-256 hashes of the input
-files plus package versions, and regenerates both figures into `images/`.
+files plus package versions, and saves both figure sets into `outputs/` (the copies under
+`images/` are the ones rendered in this README).
 
 **Tested with:** Python 3.14.6, pandas 3.0.3, pyarrow 23.0.1, geopandas, seaborn 0.13.2, scipy 1.18.0.
 
